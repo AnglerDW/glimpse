@@ -25,8 +25,7 @@
 ### 安装与第一次打开
 
 1. 打开 dmg，把 Glimpse 拖到「应用程序」。
-2. 第一次打开时 macOS 会提示「无法验证开发者」：到 **系统设置 → 隐私与安全性**，在页面底部点「仍要打开」（或在 Finder 里右键 Glimpse → 打开）。原因见下面「关于签名」。
-3. Glimpse 会弹出引导窗口，点「去授权」，在 **系统设置 → 隐私与安全性 → 屏幕录制** 里打开 Glimpse 的开关，然后按提示重新启动 Glimpse。截图工具都需要这一步，Glimpse 只在你按下快捷键时读取屏幕。
+2. Glimpse 会弹出引导窗口，点「去授权」，在 **系统设置 → 隐私与安全性 → 屏幕录制** 里打开 Glimpse 的开关，然后按提示重新启动 Glimpse。截图工具都需要这一步，Glimpse 只在你按下快捷键时读取屏幕。
 
 ## 功能
 
@@ -76,13 +75,15 @@ Glimpse 是一个完全离线的本机工具，不联网、不收集任何数据
 
 ## 关于签名
 
-1.0.1 及更早的安装包是 **ad-hoc 签名**（未经 Apple 公证），所以第一次打开要在「隐私与安全性」里手动放行，而且重新安装后要重新授权屏幕录制。
+从 1.0.2 起，安装包使用 Developer ID 签名并经过 Apple 公证，下载后可以直接打开，更新后也不需要重新授权屏幕录制。
+
+1.0.1 及更早的安装包是 **ad-hoc 签名**（未经公证），第一次打开要在「隐私与安全性」里手动放行。从这些版本升级到 1.0.2 时，需要重新授权一次屏幕录制。
 
 ## English
 
 Glimpse is a menu-bar screenshot tool for macOS 14+ (Apple silicon and Intel): area / window / full-screen capture with a magnifier and color picker, annotations (rectangle, ellipse, arrow, pen, text, mosaic, counter), copy or save as PNG, pin captures on top of everything, and on-device text extraction (Vision; recognition languages follow your system languages, always including English). The UI follows your system language (11 languages; English for everything else).
 
-- **Download**: [latest release](https://github.com/AnglerDW/glimpse/releases/latest) (`.dmg` or `.zip`). The build is ad-hoc signed for now, so on first launch go to *System Settings → Privacy & Security* and click *Open Anyway*, then grant *Screen Recording* when the onboarding window asks and relaunch.
+- **Download**: [latest release](https://github.com/AnglerDW/glimpse/releases/latest) (`.dmg` or `.zip`). Builds are signed with Developer ID and notarized by Apple since 1.0.2. On first launch, grant *Screen Recording* when the onboarding window asks and relaunch.
 - **Shortcuts**: ⇧⌘A capture, ⌃O extract text (both configurable). In the overlay: Space full screen, ↩ / ⌘C copy, ⌘S save, C / ⇧C copy color, R O A P T M N tools, Esc.
 - **Privacy**: no network access at all, no analytics, nothing written to disk except the PNGs you save and a few hundred bytes of settings; global hotkeys use `RegisterEventHotKey`, never a key logger; window titles are never read.
 - **License**: free to download and use; closed source. See [LICENSE](LICENSE).
